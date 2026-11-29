@@ -2,12 +2,14 @@ set(src_dirs
     LED_Device
     Key_Device
     RGB_Device
+    EXIT_Device
 )
 
 set(include_dirs
     LED_Device
     Key_Device
     RGB_Device
+    EXIT_Device
 )
 
 set(requires

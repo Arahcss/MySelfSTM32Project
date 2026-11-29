@@ -3,7 +3,7 @@
         {
             "name": "ESP-IDF",
             "compilerPath": "",
-            "compileCommands": "d:\\zhuomian\\32project\\ESP32S3_Test\\04EXIT_Test\\build\\compile_commands.json",
+            "compileCommands":"d:\\zhuomian\\32project\\ESP32S3_Test\\04EXIT_Test\\build\\compile_commands.json",
             "intelliSenseMode": "gcc-x86",
             "includePath": [
                 "${workspaceFolder}/**"
