@@ -2,7 +2,7 @@
 
 void UART_Init(uint32_t baudrate)
 {
-    uart_config_t uart_config;
+    uart_config_t uart_config = {0};
 
     uart_config.baud_rate = baudrate;
     uart_config.data_bits = UART_DATA_8_BITS;
@@ -16,5 +16,8 @@ void UART_Init(uint32_t baudrate)
 
     uart_set_pin(USART_UX, USART_TX_GPIO_PIN, USART_RX_GPIO_PIN, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
 
-    uart_driver_install(USART_UX, RX_BUF_SIZE * 2, RX_BUF_SIZE * 2, 20, NULL,0);
+    uart_driver_install(USART_UX, RX_BUF_SIZE * 2, RX_BUF_SIZE * 2, 0, NULL,0);
+
+    /* printf 也交给 UART 驱动发送，避免它和 uart_write_bytes 争抢同一路 TX FIFO 造成输出错乱 */
+    uart_vfs_dev_use_driver(USART_UX);
 }

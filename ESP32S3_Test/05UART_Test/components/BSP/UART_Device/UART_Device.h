@@ -2,6 +2,7 @@
 #define __UART_DEVICE_H__
 
 #include "driver/uart.h"
+#include "driver/uart_vfs.h"
 #include "string.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
