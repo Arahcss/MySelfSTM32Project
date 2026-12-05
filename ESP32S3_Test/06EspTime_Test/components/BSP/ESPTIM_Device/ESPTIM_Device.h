@@ -7,5 +7,7 @@
 #include "RGB_Device.h"
 #include "esp_timer.h"
 
+void esptim_init(uint64_t tps);
+void esptim_callback(void *arg);
 
 #endif
