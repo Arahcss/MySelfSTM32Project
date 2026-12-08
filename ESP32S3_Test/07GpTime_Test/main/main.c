@@ -3,28 +3,29 @@
 #include "Led_Device.h"
 #include "Key_Device.h"
 #include "RGB_Device.h"
+#include "GPTIM_Device.h"
 
 void app_main(void)
 {
-    led_init();
-    key_init();
-    RGB_Init();
+    timg_config_t *timgr_config = malloc(sizeof(timg_config_t));
 
-    uint8_t key;
+    timgr_config->timer_count_value = 0;
+    timgr_config->clk_src = TIMER_SRC_CLK_DEFAULT;
+    timgr_config->timer_group = TIMER_GROUP_0;
+    timgr_config->timer_idx = TIMER_0;
+    timgr_config->timing_time = 1000000;
+    timgr_config->alarm_value = timgr_config->timing_time;
+    timgr_config->auto_reload = TIMER_AUTORELOAD_EN;
+
+    timg_init(timgr_config);
+    RGB_Init();
 
     while(1)
     {
-        key =   KeyScan(0);
-
-        switch(key)
+        if(timgr_config->timer_count_value != 0)
         {
-            case BOOT_PRES:
-            {
-                RGB_Toggle();
-                break;
-            }   
-            default:
-                break;
+            ESP_LOGI("TIMER", "timer_count_value: %llu", timgr_config->timer_count_value);
+            timgr_config->timer_count_value = 0;
         }
         vTaskDelay(10);
     }

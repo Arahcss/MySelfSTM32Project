@@ -18,5 +18,7 @@ typedef struct
     uint64_t timer_count_value;
 }timg_config_t;
 
+static bool IRAM_ATTR timer_group_isr_callback(void *arg);
+void timg_init(timg_config_t *timg_config);
 
 #endif
