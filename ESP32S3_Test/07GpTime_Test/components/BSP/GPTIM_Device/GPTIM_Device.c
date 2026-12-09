@@ -3,16 +3,23 @@
 static bool IRAM_ATTR timer_group_isr_callback(void *arg)
 {
     timg_config_t *user_data = (timg_config_t *)arg;
-    user_data -> alarm_value = 0;
-    user_data -> timer_count_value = timer_group_get_counter_value_in_isr(user_data->timer_group, user_data->timer_idx);
-    RGB_Toggle();
-    if(!user_data->auto_reload)
+    BaseType_t hp_task_woken = pdFALSE;
+
+    user_data->timer_count_value = timer_group_get_counter_value_in_isr(user_data->timer_group, user_data->timer_idx);
+
+    if(user_data->auto_reload != TIMER_AUTORELOAD_EN)
     {
         user_data->alarm_value += user_data->timing_time;
         timer_group_set_alarm_value_in_isr(user_data->timer_group, user_data->timer_idx, user_data->alarm_value);
     }
 
-    return true;
+    /* 中断里不能调用 RMT/LED 刷新这类阻塞 API，只通知任务去处理 */
+    if(user_data->notify_task)
+    {
+        vTaskNotifyGiveFromISR(user_data->notify_task, &hp_task_woken);
+    }
+
+    return hp_task_woken == pdTRUE;
 }
 
 void timg_init(timg_config_t *timg_config)

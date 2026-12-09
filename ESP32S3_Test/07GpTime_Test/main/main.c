@@ -16,17 +16,17 @@ void app_main(void)
     timgr_config->timing_time = 1000000;
     timgr_config->alarm_value = timgr_config->timing_time;
     timgr_config->auto_reload = TIMER_AUTORELOAD_EN;
+    timgr_config->notify_task = xTaskGetCurrentTaskHandle();
 
-    timg_init(timgr_config);
     RGB_Init();
+    timg_init(timgr_config);
 
     while(1)
     {
-        if(timgr_config->timer_count_value != 0)
-        {
-            ESP_LOGI("TIMER", "timer_count_value: %llu", timgr_config->timer_count_value);
-            timgr_config->timer_count_value = 0;
-        }
-        vTaskDelay(10);
+        /* 等待定时器中断通知，RGB 刷新在任务上下文里执行 */
+        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+
+        ESP_LOGI("TIMER", "timer_count_value: %llu", timgr_config->timer_count_value);
+        RGB_Toggle();
     }
 }

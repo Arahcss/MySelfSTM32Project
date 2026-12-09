@@ -16,9 +16,9 @@ typedef struct
     uint64_t alarm_value;
     timer_autoreload_t auto_reload;
     uint64_t timer_count_value;
+    TaskHandle_t notify_task;      /* 中断里通知的任务句柄 */
 }timg_config_t;
 
-static bool IRAM_ATTR timer_group_isr_callback(void *arg);
 void timg_init(timg_config_t *timg_config);
 
 #endif
