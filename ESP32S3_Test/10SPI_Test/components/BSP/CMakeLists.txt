@@ -2,12 +2,14 @@ set(src_dirs
     LED_Device
     Key_Device
     RGB_Device
+    W25Q64_Device
 )
 
 set(include_dirs
     LED_Device
     Key_Device
     RGB_Device
+    W25Q64_Device
 )
 
 set(requires
