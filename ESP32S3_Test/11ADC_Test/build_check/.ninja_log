@@ -1,0 +1,9 @@
+# ninja log v6
+561	679	8194897008833016	project_elf_src_esp32s3.c	cd818747f39a48d7
+561	679	8194897008833016	D:/zhuomian/32project/ESP32S3_Test/11ADC_Test/build_check/project_elf_src_esp32s3.c	cd818747f39a48d7
+500	767	8194897009715734	esp-idf/esp_system/ld/memory.ld	8e2d412c7c1a096f
+500	767	8194897009715734	D:/zhuomian/32project/ESP32S3_Test/11ADC_Test/build_check/esp-idf/esp_system/ld/memory.ld	8e2d412c7c1a096f
+522	789	8194897009935152	esp-idf/esp_system/ld/sections.ld.in	37e0b060ad5f2b5b
+522	789	8194897009935152	D:/zhuomian/32project/ESP32S3_Test/11ADC_Test/build_check/esp-idf/esp_system/ld/sections.ld.in	37e0b060ad5f2b5b
+541	1655	8194897009995244	partition_table/partition-table.bin	538bbd66a82dbe94
+541	1655	8194897009995244	D:/zhuomian/32project/ESP32S3_Test/11ADC_Test/build_check/partition_table/partition-table.bin	538bbd66a82dbe94
