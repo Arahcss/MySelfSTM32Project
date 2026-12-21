@@ -1,31 +1,40 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "Led_Device.h"
-#include "Key_Device.h"
-#include "RGB_Device.h"
+#include "esp_log.h"
+#include "IRSensor_Device.h"
+
+static const char *TAG = "ir_test";
 
 void app_main(void)
 {
-    led_init();
-    key_init();
-    RGB_Init();
+    esp_err_t ret;
+    uint16_t raw = 0;
+    uint16_t mv  = 0;
 
-    uint8_t key;
+    ESP_ERROR_CHECK(IRSensor_Device_Init());
 
-    while(1)
+    while (1)
     {
-        key =   KeyScan(0);
-
-        switch(key)
+        ret = IRSensor_Device_Read(&raw);
+        if (ret != ESP_OK)
         {
-            case BOOT_PRES:
-            {
-                RGB_Toggle();
-                break;
-            }   
-            default:
-                break;
+            ESP_LOGE(TAG, "read raw failed: %s", esp_err_to_name(ret));
+            vTaskDelay(pdMS_TO_TICKS(500));
+            continue;
         }
-        vTaskDelay(10);
+
+        ret = IRSensor_Device_ReadVoltage(&mv);
+        if (ret == ESP_OK)
+        {
+            ESP_LOGI(TAG, "raw = %4u, voltage = %u.%03u V (%u mV)",
+                     raw, mv / 1000, mv % 1000, mv);
+        }
+        else
+        {
+            ESP_LOGI(TAG, "raw = %4u, voltage unavailable: %s",
+                     raw, esp_err_to_name(ret));
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(500));
     }
 }
