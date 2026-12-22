@@ -1,20 +1,13 @@
 set(src_dirs
-    LED_Device
-    Key_Device
-    RGB_Device
     IRSensor_Device
 )
 
 set(include_dirs
-    LED_Device
-    Key_Device
-    RGB_Device
     IRSensor_Device
 )
 
 set(requires
     driver
-    led_strip
     esp_adc
 )
 
