@@ -1,35 +1,16 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "Led_Device.h"
-#include "Key_Device.h"
-#include "RGB_Device.h"
 #include "WIFI_Device.h"
-#include "esp_wifi.h"
+
+#define WIFI_SCAN_INTERVAL  5000    // 扫描间隔，单位 tick（FREERTOS_HZ = 1000）
 
 void app_main(void)
 {
-    led_init();
-    key_init();
-    RGB_Init();
     wifi_init();
-
-    uint8_t key;
 
     while(1)
     {
-        key =   KeyScan(0);
-
-        switch(key)
-        {
-            case BOOT_PRES:
-            {
-                WifiScan();
-                RGB_Toggle();
-                break;
-            }   
-            default:
-                break;
-        }
-        vTaskDelay(10);
+        WifiScan();
+        vTaskDelay(WIFI_SCAN_INTERVAL);
     }
 }
