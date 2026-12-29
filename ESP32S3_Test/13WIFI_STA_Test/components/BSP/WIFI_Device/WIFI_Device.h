@@ -11,8 +11,8 @@
 #include "esp_log.h"
 
 /* 路由器账号，使用前修改 */
-#define WIFI_SSID               "your_ssid"
-#define WIFI_PASSWORD           "your_password"
+#define WIFI_SSID               "test"
+#define WIFI_PASSWORD           "0000000000"
 
 /* 断线重连最大次数 */
 #define WIFI_MAX_RETRY          5

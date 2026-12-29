@@ -1,20 +1,12 @@
 set(src_dirs
-    LED_Device
-    Key_Device
-    RGB_Device
     WIFI_Device
 )
 
 set(include_dirs
-    LED_Device
-    Key_Device
-    RGB_Device
     WIFI_Device
 )
 
 set(requires
-    driver
-    led_strip
     esp_wifi
     nvs_flash
     esp_netif
